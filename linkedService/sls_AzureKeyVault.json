@@ -4,7 +4,7 @@
 		"annotations": [],
 		"type": "AzureKeyVault",
 		"typeProperties": {
-			"baseUrl": "https://caresync-keyvault1619.vault.azure.net/"
+			"baseUrl": "https://caresync-keyvault23.vault.azure.net/"
 		}
 	}
 }
