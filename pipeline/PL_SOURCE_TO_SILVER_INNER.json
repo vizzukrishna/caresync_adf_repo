@@ -123,8 +123,6 @@
 			{
 				"name": "Landing to Bronze",
 				"type": "DatabricksNotebook",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Source to Landing Ingestion",
@@ -142,7 +140,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/caresync-repo/Landing_to_Bronze",
+					"notebookPath": "/caresync-adb-repo/Landing_to_Bronze",
 					"baseParameters": {
 						"source_system": {
 							"value": "@activity('Read Table Details').output.firstRow.source_system",
@@ -159,15 +157,13 @@
 					}
 				},
 				"linkedServiceName": {
-					"referenceName": "ls_AzureDatabricks",
+					"referenceName": "AzureDatabricks1",
 					"type": "LinkedServiceReference"
 				}
 			},
 			{
 				"name": "Bronze to Silver",
 				"type": "DatabricksNotebook",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Landing to Bronze",
@@ -198,7 +194,7 @@
 					}
 				},
 				"linkedServiceName": {
-					"referenceName": "ls_AzureDatabricks",
+					"referenceName": "AzureDatabricks1",
 					"type": "LinkedServiceReference"
 				}
 			}
