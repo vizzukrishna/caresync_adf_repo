@@ -50,8 +50,6 @@
 			{
 				"name": "Source to Landing Ingestion",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Read Table Details",
@@ -115,7 +113,7 @@
 						"parameters": {
 							"container": "landing",
 							"folder": {
-								"value": "@concat(activity('Read Table Details').output.firstRow.source_system,\n'/',\n\nactivity('Read Table Details').output.firstRow.source_table_name,\n'/',\nvariables('start_time')\n)\n\n\n    \n)",
+								"value": "@concat(\n    activity('Read Table Details').output.firstRow.source_system,\n    '/',\n    activity('Read Table Details').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
 								"type": "Expression"
 							}
 						}
